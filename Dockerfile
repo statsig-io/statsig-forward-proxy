@@ -50,7 +50,9 @@ COPY ./api-interface-definitions ./api-interface-definitions
 RUN rm ./target/release/deps/server*
 RUN cargo build --locked --release
 
-FROM nginxinc/nginx-unprivileged:1.29.5-alpine3.23
+# Pulled from GHCR: nginxinc/nginx-unprivileged on Docker Hub has no 1.30.7 tag.
+# Pinned to the multi-arch index digest. 1.30.7 fixes CVE-2026-123007, -123633, -123634 and -121810.
+FROM ghcr.io/nginx/nginx-unprivileged:1.30.7-alpine3.24@sha256:0c53a1f2890c3526bfd201440f0fd3970e5b78f80630f58284aad0d34b5ec7bd
 
 USER root
 RUN apk add --no-cache --upgrade 'zlib>=1.3.2-r0'

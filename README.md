@@ -12,6 +12,24 @@ Our release can be found here: https://hub.docker.com/r/statsig/statsig-forward-
 - If you want to work off bleeding edge, we generate the "[latest](https://hub.docker.com/r/statsig/statsig-forward-proxy/tags?page=&page_size=&ordering=&name=latest)" tag as code lands (give or take 10 minutes). If there's a particular datetime latest you are looking for, we also tag each one with the "[YYMMDDHHmmss](https://hub.docker.com/layers/statsig/statsig-forward-proxy/240404230603-bff2e9385632/images/sha256-0a2a2cc7a338510429ae0b611248be9f3c3371c1e3e046f070b4bbbd5bf62104?context=explore)" prefix.
 - If you want "nightly", we generate daily branch cuts with the tag prefix "DDMMYY", for example, the April 4th nightly build is "[240404-1ffdf554b54b](https://hub.docker.com/layers/statsig/statsig-forward-proxy/240404-1ffdf554b54b/images/sha256-cf50a0584a58395c40e97be2053f78e27e718047243d814708100887fafa08fb?context=explore)". This is a daily branch cut that occurs at midnight.
 
+## OTLP metrics over gRPC TLS
+
+When OTLP logging uses `OTEL_EXPORTER_OTLP_PROTOCOL=grpc`, an `https://`
+collector endpoint uses the bundled Mozilla CA roots from `webpki-roots`.
+The operating system's CA store is not loaded. Certificate-chain and endpoint
+hostname verification remain enabled. Plaintext `http://` gRPC collectors
+remain supported and do not load CA-file settings or construct a TLS connector.
+
+For a collector signed by a private CA, mount its PEM CA certificate file and set
+`OTEL_EXPORTER_OTLP_METRICS_CERTIFICATE` to that file's path. The general
+`OTEL_EXPORTER_OTLP_CERTIFICATE` setting is used when the metrics-specific setting
+is unset or empty. These settings add trust anchors alongside the bundled roots
+for the gRPC metrics exporter only. An unreadable, empty, or malformed certificate
+file prevents exporter construction; it is not silently ignored. No private key
+is required, and these settings do not configure mutual TLS or disable hostname
+verification.
+The variable names follow the [OTLP exporter configuration specification](https://opentelemetry.io/docs/specs/otel/protocol/exporter/#configuration-options).
+
 # Deploying
 
 ## Using Helm Chart

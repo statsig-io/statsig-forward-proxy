@@ -111,6 +111,8 @@ async fn assert_export_starts_tls_handshake(protocol: Protocol) {
         [
             (OTEL_EXPORTER_OTLP_ENDPOINT, None),
             (OTEL_EXPORTER_OTLP_METRICS_ENDPOINT, None),
+            ("OTEL_EXPORTER_OTLP_CERTIFICATE", None),
+            ("OTEL_EXPORTER_OTLP_METRICS_CERTIFICATE", None),
             ("OTEL_EXPORTER_ENDPOINT", None),
             // OTLP timeouts are milliseconds; allow time for TLS setup on CI.
             (OTEL_EXPORTER_OTLP_METRICS_TIMEOUT, Some("5000")),
@@ -163,6 +165,8 @@ async fn exporter_sends_delta_histograms_to_receiver() {
         [
             (OTEL_EXPORTER_OTLP_ENDPOINT, Some(endpoint.as_str())),
             (OTEL_EXPORTER_OTLP_METRICS_ENDPOINT, None),
+            ("OTEL_EXPORTER_OTLP_CERTIFICATE", None),
+            ("OTEL_EXPORTER_OTLP_METRICS_CERTIFICATE", None),
             ("OTEL_EXPORTER_ENDPOINT", None),
             (
                 OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE,
